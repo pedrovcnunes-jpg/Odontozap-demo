@@ -19,7 +19,41 @@ if (!ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY ausente");
 
 const claude = new Anthropic({ apiKey: ANTHROPIC_API_KEY });
 const groq = GROQ_API_KEY ? new Groq({ apiKey: GROQ_API_KEY }) : null;
-const sessions = new Map();
+
+const SESSIONS_FILE = path.join(__dirname, "sessions.json");
+
+const recentMessages = new Map();
+const DEDUP_TTL = 30_000;
+
+function isDuplicate(phone, text) {
+  const key = `${phone}:${text}`;
+  const last = recentMessages.get(key);
+  const now = Date.now();
+  if (last && now - last < DEDUP_TTL) return true;
+  recentMessages.set(key, now);
+  // cleanup entries older than TTL
+  for (const [k, t] of recentMessages) {
+    if (now - t >= DEDUP_TTL) recentMessages.delete(k);
+  }
+  return false;
+}
+
+function loadSessions() {
+  try {
+    const raw = fs.readFileSync(SESSIONS_FILE, "utf-8");
+    const obj = JSON.parse(raw);
+    return new Map(Object.entries(obj));
+  } catch {
+    return new Map();
+  }
+}
+
+function saveSessions() {
+  const obj = Object.fromEntries(sessions);
+  fs.writeFileSync(SESSIONS_FILE, JSON.stringify(obj), "utf-8");
+}
+
+const sessions = loadSessions();
 
 const HOT_LEAD_PATTERNS = [
   /como (contratar|assinar|começar|ativar)/i,
@@ -134,6 +168,7 @@ async function processMessage(phone, text) {
     session.ownerNotified = true;
     await notifyOwner(phone, text);
   }
+  saveSessions();
 }
 
 const app = express();
@@ -162,15 +197,11 @@ app.post("/webhook", async (req, res) => {
     const phone = String(body.phone || "").replace(/\D/g, "");
     if (!phone) return;
 
-    const messageType = body.type || body.messageType || "";
-    const isAudio = /audio|ptt/i.test(messageType);
+    const isAudio = !!(body.audio?.audioUrl);
+    const audioUrl = body.audio?.audioUrl;
 
     let text;
     if (isAudio) {
-      const audioUrl =
-        body.audio?.audioUrl ||
-        body.audio?.url ||
-        (typeof body.audio === "string" ? body.audio : null);
       if (!audioUrl) return;
       try {
         text = await transcribeAudio(audioUrl);
@@ -185,6 +216,10 @@ app.post("/webhook", async (req, res) => {
     }
 
     if (!text) return;
+    if (isDuplicate(phone, text)) {
+      console.log(`⚠️ Duplicata ignorada: ${phone}`);
+      return;
+    }
     await processMessage(phone, text);
   } catch (err) {
     console.error("❌", err.message);
