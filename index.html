@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>smaile — IA humanizada que atende o WhatsApp do seu consultório</title>
-<meta name="description" content="A smaile é uma IA humanizada que atende o WhatsApp do consultório odontológico 24h: tira dúvidas, agenda, confirma e retoma orçamentos. Com implantação, cadastro, agenda, follow-up e reativação sem pagar a mais.">
+<title>smaile — o sistema de atendimento da clínica odontológica, com IA</title>
+<meta name="description" content="A smaile é a central de atendimento da clínica odontológica: WhatsApp, agenda, pacientes, funil de tratamentos e painel num sistema só, com duas agentes de IA. A Sofia atende e agenda 24h. A Clara traz de volta quem sumiu.">
 <meta name="theme-color" content="#040B1C">
-<meta property="og:title" content="smaile — IA humanizada para dentistas">
-<meta property="og:description" content="Atende o WhatsApp do consultório 24h, tira dúvidas, agenda e confirma. Mais de 80 consultórios no Brasil.">
+<meta property="og:title" content="smaile — o sistema de atendimento da clínica odontológica">
+<meta property="og:description" content="WhatsApp, agenda, pacientes, funil e painel num sistema só, com duas agentes de IA trabalhando pra sua clínica.">
 <meta property="og:image" content="img/og.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232B7FFF'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-weight='900' font-size='54' text-anchor='middle' fill='white'%3Eai%3C/text%3E%3C/svg%3E">
@@ -251,6 +251,41 @@
     .bonus .b { grid-template-columns:auto 1fr; } .bonus .b .de { grid-column:2; text-align:left; display:flex; gap:10px; align-items:baseline; }
     .secretaria > img { height:300px; }
   }
+  /* ---- v5: telas do sistema ---- */
+  .janela { border-radius:18px; overflow:hidden; background:#0A1226; border:1px solid rgba(255,255,255,.14); box-shadow:0 34px 90px rgba(4,11,28,.45); }
+  .janela .barra { display:flex; align-items:center; gap:7px; padding:11px 14px; background:#0E1830; border-bottom:1px solid rgba(255,255,255,.07); }
+  .janela .barra i { width:10px; height:10px; border-radius:50%; background:#FF5F57; } .janela .barra i:nth-child(2) { background:#FEBC2E; } .janela .barra i:nth-child(3) { background:#28C840; }
+  .janela .barra span { margin-left:10px; font-size:.74rem; font-weight:600; color:#7F93B8; background:rgba(255,255,255,.05); padding:4px 12px; border-radius:20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .janela img { width:100%; height:auto; aspect-ratio:964/700; object-fit:cover; object-position:left top; }
+  .janela.alta img { aspect-ratio:964/880; }
+  .hero .palco2 { position:relative; }
+  .hero .palco2::before { content:""; position:absolute; inset:-60px; background:radial-gradient(closest-side, rgba(43,127,255,.45), transparent 72%); filter:blur(26px); }
+  .hero .palco2 .janela { position:relative; transform:perspective(1600px) rotateY(-7deg) rotateX(2deg); transform-origin:0 50%; }
+  .hero h1 { font-size:clamp(2.1rem, 4.6vw, 3.25rem); } .hero .grid { grid-template-columns:1fr 1.05fr; }
+  .hero .palco2 .janela img { aspect-ratio:964/820; }
+  .hero .palco2 .flut.a { left:-46px; top:auto; bottom:64px; } .hero .palco2 .flut.b { right:-18px; top:-22px; bottom:auto; }
+  .pontos { list-style:none; padding:0; margin:24px 0 0; display:grid; gap:13px; }
+  .pontos li { display:flex; gap:12px; align-items:flex-start; font-weight:600; font-size:1.02rem; }
+  .fx { display:grid; grid-template-columns:1fr 1.08fr; gap:60px; align-items:center; }
+  .fx.inv > :first-child { order:2; }
+  .fx h2 { font-size:clamp(1.7rem, 3.8vw, 2.4rem); }
+  .fx .lead { font-size:1.04rem; }
+  .dark .pontos li { color:#DCE8FF; }
+  .agente { display:inline-flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .agente i { width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:1.4rem; background:radial-gradient(circle at 35% 30%, #5AA9FF, #1557E6); box-shadow:0 0 0 6px rgba(43,127,255,.16); }
+  .agente.clara i { background:radial-gradient(circle at 35% 30%, #4FE3C1, #0E9E86); box-shadow:0 0 0 6px rgba(31,200,170,.16); }
+  .agente b { display:block; font-size:1.15rem; line-height:1.1; } .agente span { font-size:.78rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--blue); } .dark .agente span { color:var(--blue2); } .agente.clara span { color:#12A58C; }
+  .modulos { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:44px; text-align:left; }
+  .mod { background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:0 10px 30px rgba(6,16,34,.05); transition:transform .2s, box-shadow .2s; }
+  .mod:hover { transform:translateY(-5px); box-shadow:0 26px 56px rgba(6,16,34,.13); }
+  .mod img { width:100%; aspect-ratio:964/560; object-fit:cover; object-position:left top; background:#0A1226; }
+  .mod .tx { padding:20px 24px 26px; } .mod h3 { font-size:1.18rem; margin-bottom:8px; } .mod p { color:var(--mut); font-size:.96rem; }
+  .branco .mod { background:var(--bg); box-shadow:none; }
+  @media (max-width: 900px) {
+    .fx { grid-template-columns:1fr; gap:30px; } .fx.inv > :first-child { order:0; }
+    .modulos { grid-template-columns:1fr; }
+    .hero .palco2 .janela { transform:none; } .hero .palco2 { margin-top:8px; }
+  }
 </style>
 </head>
 <body>
@@ -259,12 +294,12 @@
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="smaile">sm<span class="ai">ai<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 5c18 21 70 21 88 0" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>le</a>
     <nav>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#conversas">Conversas</a>
+      <a href="#sistema">O sistema</a>
+      <a href="#agentes">Sofia e Clara</a>
       <a href="#comparacao">Secretária x smaile</a>
       <a href="#planos">Planos</a>
       <a href="#duvidas">Dúvidas</a>
-      <a class="btn sm" href="https://wa.me/5521981631420?text=Oi!%20Vi%20o%20site%20da%20smaile%20e%20quero%20ver%20ela%20atendendo">Ver atendendo</a>
+      <a class="btn sm" href="https://wa.me/5521981631420?text=Oi!%20Vi%20o%20site%20da%20smaile%20e%20quero%20ver%20o%20sistema%20funcionando">Ver funcionando</a>
     </nav>
   </div>
 </header>
@@ -274,20 +309,16 @@
     <div class="wrap grid">
       <div>
         <span class="selo"><i></i> Mais de 80 consultórios no Brasil</span>
-        <h1>Uma IA humanizada no WhatsApp do seu consultório. E <mark>5 ferramentas de graça</mark>.</h1>
-        <p class="sub">A smaile não é chatbot. Ela atende seus pacientes 24 horas, tira até as dúvidas mais difíceis e marca a avaliação direto na sua agenda. Você paga só pela IA e leva o resto junto.</p>
-        <a class="btn" href="https://wa.me/5521981631420?text=Oi!%20Vi%20o%20site%20da%20smaile%20e%20quero%20ver%20ela%20atendendo">Ver a smaile atendendo</a>
+        <h1>O sistema de atendimento da sua clínica, com <mark>duas agentes de IA</mark> trabalhando pra você.</h1>
+        <p class="sub">WhatsApp, agenda, pacientes, funil de tratamentos e painel num lugar só. A Sofia atende e agenda 24 horas. A Clara traz de volta quem sumiu.</p>
+        <a class="btn" href="https://wa.me/5521981631420?text=Oi!%20Vi%20o%20site%20da%20smaile%20e%20quero%20ver%20o%20sistema%20funcionando">Ver o sistema funcionando</a>
         <p class="nota">Abre uma conversa no WhatsApp. Planos a partir de R$ 297 por mês.</p>
-        <ul><li>No número que seu paciente já conhece</li><li>Entende áudio e texto</li><li>Implantação por nossa conta</li></ul>
+        <ul><li>No número que seu paciente já conhece</li><li>Funciona no navegador</li><li>Implantação por nossa conta</li></ul>
       </div>
-      <div class="palco">
-      <div class="fone" aria-label="Exemplo de conversa entre paciente e a smaile">
-        <div class="top"><div class="av">ai</div><div><b>Clínica Sorriso</b><span>online</span></div></div>
-        <div class="msgs" id="demo" tabindex="0" aria-label="Conversa de exemplo entre uma paciente e a smaile"></div>
-        <div class="legfone">conversa de exemplo · role pra ver tudo</div>
-      </div>
-      <div class="flut a" aria-hidden="true"><i>🌙</i><div>Atende fora do horário<small>21h38, consultório fechado</small></div></div>
-      <div class="flut b" aria-hidden="true"><i>✅</i><div>Avaliação agendada<small>quinta, 18h</small></div></div>
+      <div class="palco2">
+        <div class="janela "><img src="img/tela-inbox.jpg" alt="Tela de conversas da smaile, com a lista de pacientes e uma conversa aberta" loading="lazy" width="964" height="934"></div>
+        <div class="flut a" aria-hidden="true"><i>💬</i><div>Sofia atendendo<small>23h48, clínica fechada</small></div></div>
+        <div class="flut b" aria-hidden="true"><i>✅</i><div>Avaliação agendada<small>sábado, 12h</small></div></div>
       </div>
     </div>
   </section>
@@ -296,26 +327,22 @@
     <div class="wrap">
       <div><b>+80</b><span>consultórios atendidos</span></div>
       <div><b>24h</b><span>todos os dias da semana</span></div>
+      <div><b>2</b><span>agentes de IA: Sofia e Clara</span></div>
       <div><b>R$ 0</b><span>de implantação</span></div>
-      <div><b>5</b><span>ferramentas incluídas</span></div>
     </div>
   </div>
 
   <section class="branco">
     <div class="wrap video">
       <div class="tela">
-        <video controls playsinline preload="none" poster="img/video-capa.jpg" src="img/smaile-o-que-e.mp4"></video>
+        <video controls playsinline preload="none" poster="img/tour-capa.jpg" src="img/smaile-tour.mp4"></video>
       </div>
       <div>
-        <span class="kicker">Entenda em 40 segundos</span>
-        <h2>A recepcionista do seu consultório que <mark>nunca dorme</mark></h2>
-        <ul>
-          <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Atende o WhatsApp da clínica, no seu número, como uma boa recepcionista</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Explica procedimento, fala de valor e marca a avaliação</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Funciona à noite e no fim de semana</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Feita só pra dentista: não dá diagnóstico, quem avalia é você</li>
-        </ul>
-        <a class="btn" href="https://wa.me/5521981631420?text=Oi!%20Vi%20o%20site%20da%20smaile%20e%20quero%20ver%20ela%20atendendo">Falar com a smaile agora</a>
+        <span class="kicker">Por dentro em 1 minuto</span>
+        <h2>Sua recepção faz cinco coisas ao mesmo tempo. <mark>Não dá.</mark></h2>
+        <p class="lead">Mensagem no WhatsApp, telefone tocando, consulta pra confirmar, orçamento pra cobrar e paciente no balcão. A smaile junta tudo numa tela e coloca duas agentes de IA pra dividir o trabalho.</p>
+        <ul class="pontos"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Todo o WhatsApp da clínica numa tela só</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sofia atende, tira dúvida e agenda, de dia, de noite e no fim de semana</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Clara chama quem precisa voltar e quem ainda não fechou o tratamento</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ficha, funil e painel com os números da clínica</li></ul>
+        <p style="margin-top:28px"><a class="btn" href="https://wa.me/5521981631420?text=Oi!%20Vi%20o%20site%20da%20smaile%20e%20quero%20ver%20o%20sistema%20funcionando">Quero ver na minha clínica</a></p>
       </div>
     </div>
   </section>
@@ -332,10 +359,40 @@
     </div>
   </section>
 
+  <section class="dark" id="agentes">
+    <div class="wrap fx">
+      <div>
+        <div class="agente"><i>💬</i><div><span>Agente de atendimento</span><b>Sofia</b></div></div>
+        <h2>Quando o paciente chama, quem responde primeiro é a <mark>Sofia</mark></h2>
+        <p class="lead">Não é chatbot de menu. Ela conversa, entende a dúvida e responde com as informações da sua clínica, a qualquer hora.</p>
+        <ul class="pontos"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Explica o tratamento e fala de valores</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Confere o convênio e faz a triagem de urgência</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Marca a avaliação direto na agenda</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Caso delicado vai pra equipe com o resumo pronto, sem o paciente repetir nada</li></ul>
+      </div>
+      <div class="palco">
+        <div class="fone" aria-label="Exemplo de conversa entre paciente e a Sofia">
+          <div class="top"><div class="av">ai</div><div><b>Clínica Sorriso</b><span>Sofia atendendo</span></div></div>
+          <div class="msgs" id="demo" tabindex="0" aria-label="Conversa de exemplo entre uma paciente e a Sofia"></div>
+          <div class="legfone">conversa de exemplo · role pra ver tudo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="branco">
+    <div class="wrap fx inv">
+      <div>
+        <div class="agente clara"><i>🔔</i><div><span>Agente de follow-up</span><b>Clara</b></div></div>
+        <h2>Paciente sumido e orçamento parado agora têm <mark>dona</mark></h2>
+        <p class="lead">A Clara usa o histórico de cada paciente pra chamar no momento certo. Você escolhe quando cada follow-up acontece: em 7 dias, em 3 meses ou na data que quiser.</p>
+        <ul class="pontos"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lembra do retorno da limpeza e da manutenção do aparelho</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Acompanha o pós-operatório</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Chama quem faltou pra remarcar e reativa quem sumiu</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Retoma o orçamento parado e explica o parcelamento</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pede avaliação no Google e indicação</li></ul>
+      </div>
+      <div class="janela alta barra"><div class="barra"><i></i><i></i><i></i><span>smaile · conversas</span></div><img src="img/tela-clara.jpg" alt="Conversa em que a Clara retoma um orçamento de implante com o paciente" loading="lazy" width="964" height="934"></div>
+    </div>
+  </section>
+
   <section class="branco">
     <div class="wrap center">
       <span class="kicker">Não é chatbot</span>
-      <h2>Chatbot <mark>perde venda</mark>. A smaile conversa.</h2>
+      <h2>Chatbot <mark>perde venda</mark>. A Sofia conversa.</h2>
       <p class="lead">A mesma pergunta, respondida de dois jeitos.</p>
       <div class="vs">
         <div class="lado ruim">
@@ -349,7 +406,7 @@
         </div>
         <div class="x">x</div>
         <div class="lado bom">
-          <div class="tit">smaile <small>IA humanizada</small></div>
+          <div class="tit">Sofia, da smaile <small>IA humanizada</small></div>
           <div class="msgs">
             <div class="bal p">Oi, clareamento dá sensibilidade?</div>
             <div class="bal c">Oi! Que bom que perguntou antes 😊 A Dra. Marina avalia seus dentes e ajusta o gel pra reduzir a sensibilidade. Como você se chama?</div>
@@ -361,25 +418,62 @@
     </div>
   </section>
 
-  <section class="dark center" id="como-funciona">
-    <div class="wrap">
-      <span class="kicker">Como funciona</span>
-      <h2>Do “oi” ao paciente na cadeira</h2>
-      <div class="passos6">
-        <div class="passo"><b>1</b><h3>Responde na hora</h3><p>O paciente chama no WhatsApp e é atendido em segundos, a qualquer hora do dia ou da noite.</p></div>
-        <div class="passo"><b>2</b><h3>Tira as dúvidas</h3><p>Se dói, quanto custa, se parcela, se aceita convênio. Sempre com as informações que você cadastrou.</p></div>
-        <div class="passo"><b>3</b><h3>Agenda</h3><p>Mostra os horários livres da sua agenda e marca a consulta na mesma conversa.</p></div>
-        <div class="passo"><b>4</b><h3>Confirma e remarca</h3><p>Na véspera, confirma. Se o paciente não puder ir, remarca e libera a vaga pra outra pessoa.</p></div>
-        <div class="passo"><b>5</b><h3>Retoma o orçamento</h3><p>O paciente sumiu depois do orçamento? Ela volta a conversar com ele e traz de volta pra agenda.</p></div>
-        <div class="passo"><b>6</b><h3>Passa pra equipe</h3><p>Assunto delicado vai pra sua equipe. Você acompanha todas as conversas e assume quando quiser.</p></div>
+  <section id="sistema">
+    <div class="wrap center">
+      <span class="kicker">O sistema</span>
+      <h2>Tudo que a clínica precisa pra atender, <mark>numa tela só</mark></h2>
+      <p class="lead">A equipe inteira trabalha no mesmo lugar, pelo mesmo número de WhatsApp, cada um com os seus pacientes.</p>
+    </div>
+    <div class="wrap fx" style="margin-top:56px">
+      <div>
+        <span class="kicker">Conversas</span>
+        <h2>Todo o WhatsApp da clínica organizado</h2>
+        <p class="lead">Você separa por não lidas, arquivadas ou cria caixas do seu jeito. Dá pra ver na hora quem está sendo atendido pela Sofia, pela Clara ou por alguém da equipe.</p>
+        <ul class="pontos"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Notas internas que o paciente não vê</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Etiquetas e atribuição de atendente</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Respostas rápidas: digitou a barra, escolheu, enviou</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A equipe assume a conversa quando quiser</li></ul>
       </div>
+      <div class="janela "><img src="img/tela-respostas.jpg" alt="Lista de respostas rápidas dentro de uma conversa" loading="lazy" width="964" height="934"></div>
+    </div>
+    <div class="wrap fx inv" style="margin-top:80px">
+      <div>
+        <span class="kicker">Pacientes</span>
+        <h2>Ficha completa e histórico de visitas</h2>
+        <p class="lead">Procedimento de interesse, convênio, de onde veio, valor do orçamento, dentista e observações. Na aba de consultas você vê quando ele veio, quantas vezes, e marca a próxima em segundos.</p>
+        <ul class="pontos"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtros prontos: quem precisa de follow-up, orçamento em aberto, retornos do mês</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Aniversariantes da semana</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Registrou a visita, o sistema já sugere o próximo retorno</li></ul>
+      </div>
+      <div class="janela alta"><img src="img/tela-ficha.jpg" alt="Ficha de uma paciente com etapa, próxima consulta, convênio e dentista" loading="lazy" width="964" height="934"></div>
+    </div>
+    <div class="wrap fx" style="margin-top:80px">
+      <div>
+        <span class="kicker">Funil de tratamentos</span>
+        <h2>Do primeiro oi ao tratamento fechado</h2>
+        <p class="lead">Cada paciente aparece na etapa em que está: novo contato, avaliação agendada, compareceu, orçamento enviado, em negociação, tratamento fechado. Mudou de etapa, é só arrastar.</p>
+        <ul class="pontos"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Valor de cada tratamento à vista</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Total por etapa</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Funil já montado pra odontologia</li></ul>
+      </div>
+      <div class="janela "><img src="img/tela-funil.jpg" alt="Funil de tratamentos com colunas de avaliação agendada e compareceu" loading="lazy" width="964" height="934"></div>
+    </div>
+    <div class="wrap fx inv" style="margin-top:80px">
+      <div>
+        <span class="kicker">Painel</span>
+        <h2>Quanto dinheiro está parado na sua clínica?</h2>
+        <p class="lead">Novos contatos, consultas, taxa de comparecimento e quanto foi fechado, comparando com o período anterior. Os orçamentos parados aparecem em vermelho, com o valor.</p>
+        <ul class="pontos"><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Escolha o período: hoje, 7 dias, o mês ou as datas que quiser</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Orçamentos em aberto com dias parados</li><li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>De onde vêm seus pacientes: Instagram, Google ou indicação</li></ul>
+      </div>
+      <div class="janela "><img src="img/tela-orcamentos.jpg" alt="Painel da clínica com novos contatos, consultas, comparecimento e orçamentos em aberto" loading="lazy" width="964" height="934"></div>
+    </div>
+    <div class="wrap">
+      <div class="modulos">
+        <div class="mod"><img src="img/tela-agenda.jpg" alt="Agenda semanal da clínica com consultas por atendente" loading="lazy"><div class="tx"><h3>Agenda por atendente</h3><p>Avaliações e consultas na mesma tela, cada atendente com sua cor. Compareceu ou faltou, fica no histórico do paciente.</p></div></div>
+        <div class="mod"><img src="img/tela-filtros.jpg" alt="Lista de pacientes com filtros de follow-up e orçamento" loading="lazy"><div class="tx"><h3>Lista certa em um clique</h3><p>Ordene por nome, convênio, etapa, orçamento ou próxima consulta. A lista de quem precisa de atenção hoje já vem pronta.</p></div></div>
+        <div class="mod"><img src="img/tela-painel.jpg" alt="Indicador de valor fechado no período" loading="lazy"><div class="tx"><h3>Equipe organizada</h3><p>Paciente novo cai pro próximo atendente da fila. Cada atendente vê os seus pacientes, e o gestor acompanha tudo.</p></div></div>
+      </div>
+      <p class="nota center" style="color:var(--mut)">Telas do sistema com dados de demonstração.</p>
     </div>
   </section>
 
-  <section id="conversas">
+  <section class="branco" id="conversas">
     <div class="wrap center">
       <span class="kicker">Conversas de exemplo</span>
-      <h2>Veja como ela responde em cada situação</h2>
+      <h2>Veja como a Sofia e a Clara respondem</h2>
       <div class="abas" role="tablist" aria-label="Exemplos de conversa"></div>
       <div class="conversa">
         <div class="top"><div class="av">ai</div><div><b>Clínica Sorriso</b><span>online</span></div></div>
@@ -389,7 +483,7 @@
     </div>
   </section>
 
-  <section class="branco" id="comparacao">
+  <section id="comparacao">
     <div class="wrap center">
       <span class="kicker">Secretária x smaile</span>
       <h2>Substituir ou ajudar sua secretária? Nos dois casos, <mark>a conta fecha</mark>.</h2>
@@ -409,12 +503,12 @@
         <div class="col sm">
           <h3>smaile</h3>
           <p class="sub">Plano anual, com tudo incluído</p>
-          <div class="l"><span>IA humanizada no WhatsApp 24h</span><b>incluída</b></div>
+          <div class="l"><span>Sofia e Clara no WhatsApp 24h</span><b>incluídas</b></div>
           <div class="l"><span>Encargos trabalhistas</span><b>R$ 0</b></div>
           <div class="l"><span>Férias e 13º</span><b>R$ 0</b></div>
           <div class="l"><span>Faltas e atestados</span><b>R$ 0</b></div>
           <div class="l"><span>Implantação</span><b>R$ 0</b></div>
-          <div class="l"><span>As 5 ferramentas</span><b>R$ 0</b></div>
+          <div class="l"><span>Sistema completo da clínica</span><b>incluído</b></div>
           <div class="tot"><span>Total por mês</span><b>R$ 297</b></div>
         </div>
       </div>
@@ -431,41 +525,41 @@
         </tbody>
       </table>
       <div class="duo" style="text-align:left">
-        <div class="card"><h3>Quer enxugar a folha?</h3><p>A smaile assume o WhatsApp inteiro: atende, agenda, confirma e faz follow-up. Você deixa de precisar de uma pessoa só pra responder mensagem.</p></div>
-        <div class="card azul"><h3>Quer manter a equipe?</h3><p>Sua recepcionista cuida de quem está na clínica, e a smaile cuida de quem está no celular. Ninguém faz duas coisas ao mesmo tempo.</p></div>
+        <div class="card"><h3>Quer enxugar a folha?</h3><p>A Sofia e a Clara assumem o WhatsApp inteiro: atendem, agendam e fazem o follow-up. Você deixa de precisar de uma pessoa só pra responder mensagem.</p></div>
+        <div class="card azul"><h3>Quer manter a equipe?</h3><p>Sua recepcionista cuida de quem está na clínica e usa o sistema pra acompanhar tudo. A Sofia e a Clara cuidam de quem está no celular.</p></div>
       </div>
       <p class="rodape">Estimativa para empresa do Simples Nacional. Salário: média nacional do cargo de recepcionista de consultório médico ou dentário (Portal Salário, base CAGED, 2026). Encargos considerados: férias + 1/3, 13º, FGTS e provisão de multa. Benefícios variam por cidade e convenção coletiva; confirme os valores do seu consultório com seu contador.</p>
     </div>
   </section>
 
-  <section id="oferta">
+  <section class="branco" id="oferta">
     <div class="wrap">
       <div class="center">
-        <span class="kicker">O que você contrata e o que leva junto</span>
-        <h2>Você paga pela IA. As <mark>5 ferramentas</mark> vêm de graça.</h2>
+        <span class="kicker">O que vem na smaile</span>
+        <h2>Um sistema só no lugar de <mark>5 ferramentas</mark></h2>
       </div>
       <div class="ia">
         <div class="principal">
-          <span class="tag">O QUE VOCÊ CONTRATA</span>
-          <h3>IA humanizada que atende o WhatsApp do consultório, 24 horas</h3>
-          <p>Não é chatbot de menu. Ela conversa como gente, dá atenção o tempo todo e responde no tom do seu consultório.</p>
+          <span class="tag">O CORAÇÃO DO SISTEMA</span>
+          <h3>Sofia e Clara: duas agentes de IA no WhatsApp da clínica, 24 horas</h3>
+          <p>Configuradas com os tratamentos, valores, convênios e horários da sua clínica. Não é chatbot de menu: elas conversam como gente.</p>
           <ul>
-            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Responde na hora, a qualquer hora, inclusive áudio</li>
-            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tira dúvidas sobre procedimentos, valores, convênios e endereço</li>
-            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Oferece horário livre e marca a avaliação</li>
-            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Passa a conversa pra sua equipe quando o assunto é delicado</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sofia atende, tira dúvidas e marca a avaliação</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Clara faz retorno, pós-operatório, faltas e reativação</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Orçamento parado volta pra conversa</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A equipe acompanha tudo e assume quando quiser</li>
           </ul>
         </div>
         <div class="bonus">
-          <div class="b"><div class="n">1</div><div><h3>Implantação</h3><p>A gente configura tudo com os dados do seu consultório.</p></div><span class="de"><s>R$ 225</s><b>GRÁTIS</b></span></div>
-          <div class="b"><div class="n">2</div><div><h3>CRM de pacientes</h3><p>Cada paciente organizado: o que procurou, em que etapa está.</p></div><span class="de"><s>R$ 300/mês</s><b>GRÁTIS</b></span></div>
-          <div class="b"><div class="n">3</div><div><h3>Agenda integrada</h3><p>Consulta entra na agenda e o paciente recebe confirmação na véspera.</p></div><span class="de"><s>R$ 99/mês</s><b>GRÁTIS</b></span></div>
-          <div class="b"><div class="n">4</div><div><h3>Follow-up de orçamento</h3><p>Retoma a conversa com quem pediu preço e não voltou.</p></div><span class="de"><s>R$ 150/mês</s><b>GRÁTIS</b></span></div>
-          <div class="b"><div class="n">5</div><div><h3>Reativação de pacientes</h3><p>Chama de volta quem não aparece no consultório há meses.</p></div><span class="de"><s>R$ 210/mês</s><b>GRÁTIS</b></span></div>
+          <div class="b"><div class="n">1</div><div><h3>Implantação e treinamento</h3><p>A gente conecta o WhatsApp, cadastra a equipe e configura as agentes.</p></div><span class="de"><s>R$ 225</s><b>INCLUÍDO</b></span></div>
+          <div class="b"><div class="n">2</div><div><h3>CRM de pacientes e funil</h3><p>Ficha, histórico de visitas e funil de tratamentos.</p></div><span class="de"><s>R$ 300/mês</s><b>INCLUÍDO</b></span></div>
+          <div class="b"><div class="n">3</div><div><h3>Agenda da clínica</h3><p>Avaliações e consultas por atendente, com presença e falta.</p></div><span class="de"><s>R$ 99/mês</s><b>INCLUÍDO</b></span></div>
+          <div class="b"><div class="n">4</div><div><h3>Follow-up de orçamento</h3><p>A Clara retoma a conversa com quem pediu preço e não voltou.</p></div><span class="de"><s>R$ 150/mês</s><b>INCLUÍDO</b></span></div>
+          <div class="b"><div class="n">5</div><div><h3>Reativação de pacientes</h3><p>Chama de volta quem não aparece na clínica há meses.</p></div><span class="de"><s>R$ 210/mês</s><b>INCLUÍDO</b></span></div>
         </div>
       </div>
       <div class="soma">
-        <div><s>Contratando separado: R$ 759 por mês + R$ 225 de implantação</s><strong>Na smaile: a partir de R$ 297 por mês</strong><span>com a IA humanizada incluída</span></div>
+        <div><s>Contratando separado: R$ 759 por mês + R$ 225 de implantação</s><strong>Na smaile: a partir de R$ 297 por mês</strong><span>com a Sofia e a Clara incluídas</span></div>
         <a class="btn" href="#planos">Ver os planos</a>
       </div>
       <p class="rodape" style="text-align:center">Valores riscados são a média de preços de tabela publicados por ferramentas de mercado para clínicas em dezembro de 2026: CRM e sistema odontológico (para 3 usuários), lembrete e confirmação de consultas, automação de follow-up e disparo de mensagens no WhatsApp. Podem variar.</p>
@@ -475,15 +569,15 @@
   <section class="dark oferta center" id="planos">
     <div class="wrap">
       <span class="kicker">Planos</span>
-      <h2>A recepção inteira do consultório funcionando, a partir de R$ 297 por mês</h2>
-      <p class="lead">Todos os planos têm a mesma entrega: a IA humanizada, as 5 ferramentas e a implantação. Quanto maior o período, menor a mensalidade.</p>
+      <h2>O sistema completo da sua clínica, a partir de R$ 297 por mês</h2>
+      <p class="lead">Todos os planos têm a mesma entrega: o sistema inteiro, a Sofia, a Clara e a implantação. Quanto maior o período, menor a mensalidade.</p>
       <div class="planos">
         <div class="plano"><h3>Mensal</h3><div class="v">R$ 497<small>/mês</small></div><p>Cobrança recorrente no cartão, mês a mês.</p><p class="eco">Cancele quando quiser</p><a class="btn" href="https://www.asaas.com/c/vlzq21fl43y2qj5c" target="_blank" rel="noopener">Quero o mensal</a></div>
         <div class="plano"><h3>Trimestral</h3><div class="v">R$ 447<small>/mês</small></div><p>3x de R$ 447 no cartão ou R$ 1.341 no Pix.</p><p class="eco">Economia de R$ 150 no período</p><a class="btn" href="https://www.asaas.com/c/e86c52d7u3nx96p3" target="_blank" rel="noopener">Quero o trimestral</a><a class="pix" href="https://wa.me/5521981631420?text=Oi!%20Quero%20pagar%20o%20plano%20trimestral%20da%20smaile%20no%20Pix">Prefere Pix? Fale com a gente</a></div>
         <div class="plano"><h3>Semestral</h3><div class="v">R$ 397<small>/mês</small></div><p>6x de R$ 397 no cartão ou R$ 2.382 no Pix.</p><p class="eco">Economia de R$ 600 no período</p><a class="btn" href="https://www.asaas.com/c/gorylpdlv3pcid3r" target="_blank" rel="noopener">Quero o semestral</a><a class="pix" href="https://wa.me/5521981631420?text=Oi!%20Quero%20pagar%20o%20plano%20semestral%20da%20smaile%20no%20Pix">Prefere Pix? Fale com a gente</a></div>
         <div class="plano top"><h3>Anual</h3><div class="v">R$ 297<small>/mês</small></div><p>12x de R$ 297 no cartão ou R$ 3.564 no Pix.</p><p class="eco">Economia de R$ 2.400 no ano</p><a class="btn" href="https://www.asaas.com/c/o1xzdfare53g12ea" target="_blank" rel="noopener">Quero o anual</a><a class="pix" href="https://wa.me/5521981631420?text=Oi!%20Quero%20pagar%20o%20plano%20anual%20da%20smaile%20no%20Pix">Prefere Pix? Fale com a gente</a></div>
       </div>
-      <div class="inclui"><span>IA humanizada 24h</span><span>As 5 ferramentas</span><span>Implantação</span><span>Cartão ou Pix</span></div>
+      <div class="inclui"><span>Sofia e Clara 24h</span><span>Sistema completo</span><span>Implantação e treinamento</span><span>Cartão ou Pix</span></div>
     </div>
   </section>
 
@@ -492,9 +586,9 @@
       <span class="kicker">Como começa</span>
       <h2>Três passos, e nenhum deles é técnico</h2>
       <div class="cards comecar" style="text-align:left">
-        <div class="card"><h3>Você conversa com a smaile</h3><p>Chama no WhatsApp e vê ela atendendo como se você fosse um paciente.</p></div>
-        <div class="card"><h3>A gente configura</h3><p>Você passa serviços, valores e horários. Nossa equipe monta tudo, sem custo de implantação.</p></div>
-        <div class="card"><h3>Ela começa a atender</h3><p>No mesmo número do consultório. Sem trocar de número, sem aplicativo novo.</p></div>
+        <div class="card"><h3>Você vê funcionando</h3><p>Chama no WhatsApp e a gente mostra o sistema com a Sofia e a Clara atendendo.</p></div>
+        <div class="card"><h3>A gente configura</h3><p>Conectamos o WhatsApp da clínica, cadastramos a equipe e ensinamos às agentes seus tratamentos, valores, convênios e horários.</p></div>
+        <div class="card"><h3>A clínica começa a usar</h3><p>No mesmo número que o paciente já conhece. A equipe recebe treinamento e acessa pelo navegador.</p></div>
       </div>
     </div>
   </section>
@@ -504,21 +598,22 @@
       <span class="kicker">Perguntas frequentes</span>
       <h2>O que todo dentista pergunta antes</h2>
       <div class="faq" style="text-align:left">
-        <details><summary>O paciente percebe que é uma IA?</summary><p>Ela conversa de forma natural, com mensagens curtas e no tom do seu consultório. Se o paciente perguntar, ela se apresenta como assistente virtual da clínica.</p></details>
-        <details><summary>E se ela não souber responder?</summary><p>A smaile só responde com o que você cadastrou: serviços, valores, horários, convênios. O que foge disso, como dor forte, reclamação ou caso delicado, ela avisa sua equipe e passa a conversa.</p></details>
+        <details><summary>O paciente percebe que é uma IA?</summary><p>A Sofia e a Clara conversam de forma natural, com mensagens curtas e no tom da sua clínica. Elas se apresentam como assistentes virtuais da clínica.</p></details>
+        <details><summary>E se a IA não souber responder?</summary><p>Elas respondem com o que foi cadastrado: tratamentos, valores, horários, convênios. O que foge disso, como dor forte, reclamação ou caso delicado, vai pra alguém da equipe com o resumo da conversa.</p></details>
         <details><summary>Ela dá diagnóstico ou indica tratamento?</summary><p>Não. Ela acolhe, tira dúvidas gerais e agenda a avaliação. Quem avalia e indica tratamento é o dentista.</p></details>
-        <details><summary>Preciso trocar o número do consultório?</summary><p>Não. Ela atende no número de WhatsApp que seus pacientes já conhecem. Sem número novo, sem aplicativo novo.</p></details>
-        <details><summary>Funciona com a minha agenda?</summary><p>Integra com o Google Agenda. Ela só oferece horário que está livre e registra a consulta na hora em que o paciente confirma.</p></details>
-        <details><summary>Ela entende áudio?</summary><p>Sim. O paciente pode mandar áudio que ela entende e responde por texto.</p></details>
+        <details><summary>Preciso trocar o número da clínica?</summary><p>Não. O sistema usa o número de WhatsApp que seus pacientes já conhecem, e toda a equipe atende por ele.</p></details>
+        <details><summary>Minha equipe consegue atender junto com a IA?</summary><p>Sim. Qualquer atendente assume a conversa quando quiser, deixa nota interna, usa resposta rápida e marca a consulta. Cada atendente vê os seus pacientes e o gestor vê todos.</p></details>
+        <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O sistema abre no navegador, no computador da recepção ou no notebook do consultório.</p></details>
+        <details><summary>Já uso outro sistema odontológico. Preciso trocar?</summary><p>Não necessariamente. A smaile cuida do atendimento, da agenda de avaliações, do funil e do follow-up. Prontuário e financeiro podem continuar onde estão.</p></details>
       </div>
     </div>
   </section>
 
   <section class="dark center" style="background:radial-gradient(700px 380px at 50% 100%, #123A85 0%, transparent 70%), var(--navy)">
     <div class="wrap">
-      <h2>Veja a smaile atendendo agora</h2>
-      <p class="lead">Mande uma mensagem como se fosse um paciente do seu consultório. Em um minuto você entende o que ela faz.</p>
-      <p style="margin-top:30px"><a class="btn" href="https://wa.me/5521981631420?text=Oi!%20Vi%20o%20site%20da%20smaile%20e%20quero%20ver%20ela%20atendendo">Falar com a smaile no WhatsApp</a></p>
+      <h2>Veja o sistema funcionando na sua clínica</h2>
+      <p class="lead">Chama no WhatsApp. A gente mostra as telas, a Sofia atendendo e a Clara trazendo paciente de volta.</p>
+      <p style="margin-top:30px"><a class="btn" href="https://wa.me/5521981631420?text=Oi!%20Vi%20o%20site%20da%20smaile%20e%20quero%20ver%20o%20sistema%20funcionando">Falar com a smaile no WhatsApp</a></p>
     </div>
   </section>
 </main>
@@ -526,11 +621,11 @@
 <footer>
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="smaile">sm<span class="ai">ai<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 5c18 21 70 21 88 0" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>le</a>
-    <span>IA humanizada para dentistas · <a href="https://www.instagram.com/smaile.ia/">@smaile.ia</a> · smaile.iaoficial@gmail.com</span>
+    <span>Atendimento que faz sua clínica sorrir · <a href="https://www.instagram.com/smaile.ia/">@smaile.ia</a> · smaile.iaoficial@gmail.com</span>
   </div>
 </footer>
 
-<div class="fixo"><a class="btn" href="https://wa.me/5521981631420?text=Oi!%20Vi%20o%20site%20da%20smaile%20e%20quero%20ver%20ela%20atendendo">Ver a smaile atendendo</a></div>
+<div class="fixo"><a class="btn" href="https://wa.me/5521981631420?text=Oi!%20Vi%20o%20site%20da%20smaile%20e%20quero%20ver%20o%20sistema%20funcionando">Ver o sistema funcionando</a></div>
 
 <script>
   // Conversa do topo: entra mensagem por mensagem, rola sozinha, recomeça no fim. Rolar com o dedo pausa por alguns segundos.
@@ -538,7 +633,7 @@
     const caixa = document.getElementById("demo"); if (!caixa) return;
     const ROTEIRO = [
       ["p", "Oi, boa noite! Ainda tem alguém aí?", "21:38"],
-      ["c", "Boa noite! Tem sim 😊 Aqui é a assistente da Clínica Sorriso. Como posso te ajudar?", "21:38"],
+      ["c", "Boa noite! Tem sim 😊 Aqui é a Sofia, assistente virtual da Clínica Sorriso. Como posso te ajudar?", "21:38"],
       ["p", "Perdi um dente de trás faz uns meses e queria saber de implante. Mas confesso que tenho medo 😅", "21:39"],
       ["c", "Fica tranquila, esse medo é super comum e a gente vai com calma. Como você se chama?", "21:39"],
       ["p", "Carla", "21:39"],
@@ -591,7 +686,7 @@
 
   // Entrada suave dos blocos ao rolar (desligada com ?semanim, usada para tirar print da página inteira)
   if (!location.search.includes("semanim") && "IntersectionObserver" in window) {
-    const alvos = document.querySelectorAll("main h2, main .lead, .card, .passo, .bonus .b, .plano, .custo .col, .vs .lado, .tabela, .soma, .dif, .video .tela, .conversa, details");
+    const alvos = document.querySelectorAll("main h2, main .lead, .card, .passo, .bonus .b, .plano, .custo .col, .vs .lado, .tabela, .soma, .dif, .video .tela, .conversa, details, .janela, .mod, .fone");
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("v"); io.unobserve(e.target); } }), { threshold: 0.12 });
     alvos.forEach((e, i) => { e.classList.add("r"); e.style.transitionDelay = (i % 3) * 70 + "ms"; io.observe(e); });
   }
